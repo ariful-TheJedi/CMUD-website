@@ -41,11 +41,14 @@ export const admissionPage = {
         { value: "Uttara", label: "Uttara" },
       ],
       batches: [
-        { value: "Sept-2026", label: "September 2026" },
-        { value: "nov-2026", label: "November 2026 (special)" },
+        { value: "DMU-December-2026", label: "DMU December 2026" },
+        { value: "dmu-jan-2027", label: "DMU January 2026" },
+        { value: "cmu-dec-2026", label: "CMU December 2026" },
+        { value: "cmu-jan-2027", label: "CMU January 2027" },
         // { value: "jan-2027", label: "January 2027" },
         // { value: "may-2027", label: "May 2027" },
-        { value: "cmu", label: "CMU batch" },
+        { value: "Advance", label: "Other advance curse batch" },
+
       ],
     },
     registration: {
@@ -101,11 +104,13 @@ export const admissionPage = {
         { value: "Uttara", label: "Uttara" },
       ],
       batches: [
-         { value: "Sept-2026", label: "September 2026" },
-         { value: "nov-2026", label: "November 2026 (special)" },
+         { value: "dmu-dec-2026", label: "DMU December 2026" },
         // { value: "jan-2027", label: "January 2027" },
         // { value: "may-2027", label: "May 2027" },
-        { value: "cmu", label: "CMU batch" },
+        { value: "dmu-jan-2027", label: "DMU January 2027" },
+        { value: "cmu-jan-2027", label: "CMU December 2026" },
+        { value: "cmu-jan-2027", label: "CMU January 2027" },
+        { value: "other", label: "Other advance curse batch" },
       ],
       findUsOptions: [
         { value: "Website search", label: "Website search" },
@@ -113,6 +118,7 @@ export const admissionPage = {
           value: "Social media (Facebook, Instagram, YouTube etc.)",
           label: "Social media (Facebook, Instagram, YouTube etc.)",
         },
+        { value: "Arfin", label: "Arfin" },
         { value: "cmud office", label: "CMUD Office" },
         { value: "Md. Hridoy Ali", label: "Md. Hridoy Ali" },
         { value: "Shawon Mahmud", label: "Shawon Mahmud" },
@@ -140,11 +146,11 @@ export const admissionPage = {
     { value: "Uttara", label: "Uttara" },
   ],
   batches: [
-    { value: "Sept-2026", label: "September 2026" },
-    { value: "nov-2026", label: "November 2026" },
+    { value: "December-2026", label: "December 2026" },
     { value: "jan-2027", label: "January 2027" },
     { value: "may-2027", label: "May 2027" },
     { value: "cmu", label: "CMU batch" },
+    { value: "other advance", label: "Other Advance Curse" },
   ],
   findUsOptions: [
     { value: "Website search", label: "Website search" },
