@@ -52,7 +52,7 @@ export const admissionPage = {
       ],
     },
     registration: {
-      tabLabel: "New Student Registration (On payment)",
+      tabLabel: "New Student Registration (After payment)",
       heading: "New Student Registration",
       helperText: "Complete the form and payment details to reserve your seat in the upcoming batch.",
       submitLabel: "Submit",
