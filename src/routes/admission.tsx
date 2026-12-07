@@ -183,32 +183,63 @@ export function AdmissionFormTabs({
 }) {
   const { forms } = admissionPage;
   const currentPath = useLocation().pathname;
-  const currentTab = currentPath === "/admission/registration" ? "registration" : activeTab;
+  const currentTab =
+    currentPath === "/admission/registration" ? "registration" : activeTab;
+
+  const options = [
+    {
+      id: "apply" as const,
+      label: forms.apply.tabLabel,
+      href: course
+        ? `/admission/apply?course=${encodeURIComponent(course)}`
+        : "/admission/apply",
+    },
+    {
+      id: "registration" as const,
+      label: forms.registration.tabLabel,
+      href: course
+        ? `/admission/registration?course=${encodeURIComponent(course)}`
+        : "/admission/registration",
+    },
+  ];
 
   return (
-    <div className="flex flex-col sm:flex-row w-full border-b border-border bg-muted/30">
-      <a
-        href={course ? `/admission/apply?course=${encodeURIComponent(course)}` : "/admission/apply"}
-        aria-current={currentTab === "apply" ? "page" : undefined}
-        className={`flex-1 px-4 py-4 text-center text-sm font-semibold transition-colors duration-200 sm:text-base ${
-          currentTab === "apply"
-            ? "bg-primary text-primary-foreground"
-            : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"
-        }`}
-      >
-        {forms.apply.tabLabel}
-      </a>
-      <a
-        href={course ? `/admission/registration?course=${encodeURIComponent(course)}` : "/admission/registration"}
-        aria-current={currentTab === "registration" ? "page" : undefined}
-        className={`flex-1 border-t sm:border-t-0 sm:border-l border-border/50 px-4 py-4 text-center text-sm font-semibold transition-colors duration-200 sm:text-base ${
-          currentTab === "registration"
-            ? "bg-primary text-primary-foreground"
-            : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"
-        }`}
-      >
-        {forms.registration.tabLabel}
-      </a>
+    <div
+      className="flex flex-col border-b border-border bg-muted/30 sm:flex-row"
+      aria-label="Choose an admission form"
+    >
+      {options.map((option) => {
+        const isActive = currentTab === option.id;
+
+        return (
+          <a
+            key={option.id}
+            href={option.href}
+            aria-current={isActive ? "page" : undefined}
+            className={`flex-1 border-border/50 px-4 py-4 text-center text-sm font-semibold transition-colors sm:text-base ${
+              option.id === "registration"
+                ? "border-t sm:border-l sm:border-t-0"
+                : ""
+            } ${
+              isActive
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+            }`}
+          >
+            <span className="flex items-center justify-center gap-3">
+              <span
+                aria-hidden="true"
+                className="grid h-5 w-5 place-items-center rounded-full border-2 border-current"
+              >
+                {isActive && (
+                  <span className="h-2.5 w-2.5 rounded-full bg-current" />
+                )}
+              </span>
+              {option.label}
+            </span>
+          </a>
+        );
+      })}
     </div>
   );
 }
