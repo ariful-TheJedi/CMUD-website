@@ -20,6 +20,7 @@ import { getTrafficDashboard, type TrafficDashboardData } from "@/lib/traffic.fu
 import {
   DEVICE_LABELS,
   SOURCE_LABELS,
+  formatDuration,
   type TrafficRangeKey,
 } from "@/lib/traffic.shared";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -64,12 +65,14 @@ function StatCard({
   title,
   value,
   hint,
+  comparisonDetail,
   icon: Icon,
   changePct,
 }: {
   title: string;
   value: string;
   hint?: string;
+  comparisonDetail?: string;
   icon: typeof Users;
   changePct?: number | null;
 }) {
@@ -95,8 +98,11 @@ function StatCard({
             )}
             {Math.abs(changePct)}% vs previous period
           </p>
-        ) : hint ? (
-          <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
+        ) : hint || comparisonDetail ? (
+          <p className="mt-1 text-xs text-muted-foreground">{comparisonDetail || hint}</p>
+        ) : null}
+        {changePct != null && comparisonDetail ? (
+          <p className="mt-1 text-xs text-muted-foreground">{comparisonDetail}</p>
         ) : null}
       </CardContent>
     </Card>
@@ -266,6 +272,7 @@ export function TrafficDashboard() {
               title="Avg. session duration"
               value={data.avgSessionDurationLabel}
               changePct={data.avgDurationChangePct}
+              comparisonDetail={`Previous period average: ${formatDuration(data.prevAvgSessionDurationMs)}`}
               icon={Clock}
             />
             <StatCard
