@@ -150,10 +150,22 @@ async function avgSessionDurationMs(from: Date, to: Date): Promise<number> {
   const { rows } = await pool.query<{ avg_ms: string | null }>(
     `SELECT AVG(session_ms)::float AS avg_ms
      FROM (
-       SELECT session_id, SUM(GREATEST(duration_ms, 0))::float AS session_ms
-       FROM site_traffic_events
-       WHERE event_type = 'page_view'
-         AND created_at >= $1 AND created_at < $2
+       SELECT session_id,
+              GREATEST(
+                0,
+                LEAST(
+                  EXTRACT(EPOCH FROM (MAX(last_activity_at) - MIN(first_activity_at))) * 1000,
+                  SUM(GREATEST(duration_ms, 0))::float
+                )
+              ) AS session_ms
+       FROM (
+         SELECT session_id,
+                created_at AS first_activity_at,
+                created_at + (GREATEST(duration_ms, 0) * interval '1 millisecond') AS last_activity_at
+         FROM site_traffic_events
+         WHERE event_type = 'page_view'
+           AND created_at >= $1 AND created_at < $2
+       ) events
        GROUP BY session_id
      ) s`,
     [from.toISOString(), to.toISOString()],

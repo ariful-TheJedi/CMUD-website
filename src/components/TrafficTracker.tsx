@@ -58,6 +58,7 @@ export function TrafficTracker() {
   const durationFn = useServerFn(trackTrafficDuration);
   const eventIdRef = useRef<string | null>(null);
   const startedAtRef = useRef<number>(0);
+  const lastFlushedAtRef = useRef<number>(0);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -71,12 +72,15 @@ export function TrafficTracker() {
     const sessionId = getOrCreate(window.sessionStorage, SESSION_KEY);
     const { utmSource, utmMedium } = readUtm();
     startedAtRef.current = Date.now();
+    lastFlushedAtRef.current = startedAtRef.current;
     eventIdRef.current = null;
 
     const flushDuration = (eventId: string | null) => {
       if (!eventId) return;
-      const durationMs = Date.now() - startedAtRef.current;
+      const now = Date.now();
+      const durationMs = now - lastFlushedAtRef.current;
       if (durationMs < 500) return;
+      lastFlushedAtRef.current = now;
       void durationFn({ data: { eventId, durationMs } }).catch(() => {
         /* tracking must never break the app */
       });
